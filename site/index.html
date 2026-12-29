@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pickwright: pick the best photos of a shoot</title>
+<meta name="description" content="A free program for Windows, Mac and Linux that measures every photo of a shoot, helps you pick the best ones and says how to fix the rest.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#141414">
+<link rel="canonical" href="https://diellirexhaj.github.io/pickwright/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://diellirexhaj.github.io/pickwright/">
+<meta property="og:title" content="Pickwright: pick the best photos of a shoot">
+<meta property="og:description" content="Every photo is measured. Each problem comes with the fix. Free, and your photos stay on your computer.">
+<meta property="og:image" content="https://diellirexhaj.github.io/pickwright/card.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="inter-medium.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face { font-family: Inter; font-weight: 400; src: url(inter-regular.woff2) format("woff2"); font-display: swap }
+@font-face { font-family: Inter; font-weight: 500; src: url(inter-medium.woff2) format("woff2"); font-display: swap }
+:root { --stage: #141414; --panel: #1e1e1e; --line: #383838; --text: #e8e8e8; --soft: #a6a6a6; --pick: #62be7a }
+* { box-sizing: border-box; margin: 0 }
+[hidden] { display: none !important }
+em { font-style: normal; color: var(--text) }
+body { background: var(--stage); color: var(--text); font: 400 17px/1.55 Inter, system-ui, sans-serif; -webkit-font-smoothing: antialiased }
+.wrap { width: min(1120px, 100% - 40px); margin: 0 auto }
+a { color: inherit; text-underline-offset: 3px; text-decoration-color: #777 }
+a:hover { text-decoration-color: currentColor }
+:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; border-radius: 4px }
+h1, h2, h3, .name, .get b { font-weight: 500 }
+header { padding: 28px 0 0 }
+.name { display: flex; align-items: center; gap: 10px }
+.name img { width: 24px; height: 24px }
+.intro { padding: clamp(48px, 8vw, 88px) 0 clamp(40px, 6vw, 64px) }
+h1 { font-size: clamp(34px, 5.4vw, 56px); line-height: 1.08; letter-spacing: -.025em; max-width: 15em; text-wrap: balance }
+.intro p { color: var(--soft); max-width: 36em; margin-top: 20px; text-wrap: pretty }
+.get { display: inline-flex; align-items: center; gap: 12px; margin-top: 32px; padding: 15px 24px; border-radius: 8px; background: var(--pick); color: #0d1a11; font-size: 18px; text-decoration: none; transition: background .12s }
+.get:hover { background: #78cd8e }
+.get:active { background: #55ab6b }
+.get svg { flex: none }
+.intro .facts { margin-top: 14px; font-size: 15px }
+.others { margin-top: 4px; font-size: 15px; color: var(--soft) }
+.others a { color: var(--text); display: inline-block; padding: 6px 0; margin-right: 22px }
+.shot { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px }
+section { padding: clamp(56px, 8vw, 88px) 0; display: grid; grid-template-columns: 1fr 2fr; gap: 24px 48px }
+section + section { border-top: 1px solid var(--line) }
+h2 { font-size: 24px; line-height: 1.25; letter-spacing: -.015em; text-wrap: balance }
+dl { display: grid; gap: 26px }
+dt { font-weight: 500 }
+dd { color: var(--soft); margin-top: 4px; max-width: 38em; text-wrap: pretty }
+footer { border-top: 1px solid var(--line); padding: 28px 0 44px; color: var(--soft); font-size: 15px; display: flex; flex-wrap: wrap; gap: 8px 28px }
+@media (max-width: 720px) {
+  body { font-size: 16px }
+  .get { display: flex; justify-content: center }
+  .others a { padding: 10px 0 }
+  section { grid-template-columns: 1fr }
+}
+@media (prefers-reduced-motion: reduce) { .get { transition: none } }
+</style>
+</head>
+<body>
+<header class="wrap"><div class="name"><img src="icon.svg" alt="">Pickwright</div></header>
+<main>
+  <div class="wrap intro">
+    <h1>Pick the best photos of a shoot, and see what each one needs</h1>
+    <p>Open a folder and mark what you like. Pickwright measures every photo for focus, blur, light, noise and colour, and tells you which settings fix it.</p>
+    <a class="get" id="get" href="download/pickwright-windows.zip" download>
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.8 10 13.3l4.5-4.5M3.5 17h13"/></svg>
+      <b>Download for <span id="os">Windows</span></b>
+    </a>
+    <p class="facts">Free, version {{version}}, <span id="size">{{size-windows}}</span></p>
+    <p class="others">
+      <a data-os="Windows" data-size="{{size-windows}}" href="download/pickwright-windows.zip" download hidden>Windows, {{size-windows}}</a>
+      <a data-os="Mac" data-size="{{size-mac}}" href="download/pickwright-mac.tar.gz" download>Mac with Apple chip, {{size-mac}}</a>
+      <a data-os="Linux" data-size="{{size-linux}}" href="download/pickwright-linux.tar.gz" download>Linux, {{size-linux}}</a>
+    </p>
+  </div>
+  <div class="wrap">
+    <picture>
+      <source media="(max-width: 720px)" srcset="phone.webp" width="686" height="1081">
+      <img class="shot" src="window.webp" width="1440" height="896" alt="A sunset photo in Pickwright. It scores 74, and 97 after the fixes: a colour cast, noise and too little light, each with the settings to try.">
+    </picture>
+  </div>
+  <section class="wrap">
+    <h2>Good to know</h2>
+    <dl>
+      <div><dt>Your photos stay with you</dt><dd>Everything runs on your computer, without an account or internet. Your files are not changed until you export or move them yourself.</dd></div>
+      <div><dt>JPEG and RAW</dt><dd>It also reads PNG, WebP, TIFF and BMP. RAW files are measured through the full-size JPEG that the camera stores inside them.</dd></div>
+      <div><dt>Works with Lightroom</dt><dd>The fixes use the same names as Lightroom, and your stars and settings can go there with the photos.</dd></div>
+    </dl>
+  </section>
+  <section class="wrap">
+    <h2>Starting it the first time</h2>
+    <dl>
+      <div><dt>Windows</dt><dd>Unpack the file and open <em>pickwright.exe</em>. If Windows says it protected your PC, click “More info”, then “Run anyway”. It says that because the program is new and not signed.</dd></div>
+      <div><dt>Mac</dt><dd>Unpack the file and open <em>pickwright</em>. If your Mac blocks it, go to System Settings, Privacy &amp; Security, and click “Open Anyway”.</dd></div>
+      <div><dt>Linux</dt><dd>Unpack the file and start <em>pickwright</em>.</dd></div>
+      <div><dt>Mostly used on Windows so far</dt><dd>The Mac and Linux versions pass the same automatic tests, but nobody has worked with their window yet.</dd></div>
+    </dl>
+  </section>
+</main>
+<footer class="wrap"><span>Open source, MIT licence</span><a href="https://github.com/diellirexhaj/pickwright">Source code</a></footer>
+<script>
+// Puts the visitor's own system on the big button. Without this, it is Windows.
+const agent = navigator.userAgent;
+const own = /Android|iPhone|iPad/.test(agent) ? "Windows" : /Mac/.test(agent) ? "Mac" : /Linux/.test(agent) ? "Linux" : "Windows";
+for (const link of document.querySelectorAll("[data-os]")) {
+  link.hidden = link.dataset.os === own;
+  if (!link.hidden) continue;
+  document.getElementById("get").href = link.href;
+  document.getElementById("os").textContent = own;
+  document.getElementById("size").textContent = link.dataset.size + (own === "Mac" ? ", for Apple chips" : "");
+}
+</script>
+</body>
+</html>

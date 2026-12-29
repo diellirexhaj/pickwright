@@ -60,7 +60,7 @@ Copy or move the picks, save smaller JPEGs with the fixes applied, or write star
 
 ## Install
 
-1. Download the file for your system from the [latest release](https://github.com/diellirexhaj/pickwright/releases/latest) and unpack it.
+1. Download it from the [website](https://diellirexhaj.github.io/pickwright/) and unpack it.
 2. Start `pickwright`, or `pickwright <folder>`.
 
 Or, with [Rust](https://rustup.rs):
