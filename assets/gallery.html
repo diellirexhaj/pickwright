@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<style>
+:root{color-scheme:light dark;--bg:#f4f4f3;--ink:#1c1c1b;--soft:#6a6a67;--on:#1c1c1b;--on-ink:#fff}
+@media(prefers-color-scheme:dark){:root{--bg:#191919;--ink:#ededeb;--soft:#a0a09c;--on:#ededeb;--on-ink:#191919}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif;padding-bottom:96px}
+header{padding:32px 20px 20px;max-width:900px}
+h1{font-size:28px;line-height:1.2;margin:0 0 8px;font-weight:600}
+p{margin:0;color:var(--soft)}
+main{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:20px;padding:0 20px;align-items:end}
+.p{border:0;background:none;padding:0;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.p img{display:block;width:100%;height:auto;outline:0 solid var(--on);outline-offset:3px}
+.p span{display:block;padding-top:8px;font-size:14px;color:var(--soft);overflow-wrap:anywhere}
+.p[aria-pressed=true] img{outline-width:4px}
+.p[aria-pressed=true] span{color:var(--ink);font-weight:600}
+.p[aria-pressed=true] span::before{content:"✓ "}
+.p:focus-visible{outline:2px dashed var(--on);outline-offset:8px}
+footer{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid color-mix(in srgb,var(--ink) 18%,transparent);padding:14px 20px;display:flex;gap:16px;align-items:center;justify-content:space-between}
+#go{border:0;border-radius:6px;background:var(--on);color:var(--on-ink);font:inherit;font-weight:600;padding:11px 18px;cursor:pointer}
+#go:disabled{opacity:.4;cursor:default}
+</style>
+</head>
+<body>
+<header><h1>{title}</h1><p>Click the photos you like. Then copy the list and send it back.</p></header>
+<main>
+{cards}</main>
+<footer><span id="n" role="status">Nothing chosen yet</span><button id="go" type="button" disabled>Copy the list</button></footer>
+<script>
+const cards=[...document.querySelectorAll('.p')],n=document.getElementById('n'),go=document.getElementById('go');
+const slot='gallery:'+document.title;
+let saved=[];try{saved=JSON.parse(localStorage.getItem(slot))||[]}catch{}
+const chosen=()=>cards.filter(c=>c.getAttribute('aria-pressed')==='true').map(c=>c.dataset.name);
+function show(){const k=chosen().length;n.textContent=k?k+' of '+cards.length+' chosen':'Nothing chosen yet';go.disabled=!k;try{localStorage.setItem(slot,JSON.stringify(chosen()))}catch{}}
+for(const c of cards){if(saved.includes(c.dataset.name))c.setAttribute('aria-pressed','true');
+c.onclick=()=>{c.setAttribute('aria-pressed',c.getAttribute('aria-pressed')!=='true');show()}}
+go.onclick=async()=>{const t=chosen().join('\n');try{await navigator.clipboard.writeText(t)}catch{const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();document.execCommand('copy');a.remove()}
+go.textContent='Copied';setTimeout(()=>go.textContent='Copy the list',1600)};
+show();
+</script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+[package]
+name = "pickwright"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.95"
+description = "Pick the best photos of a shoot quickly: every photo is measured, and each problem comes with the fix"
+license = "MIT"
+repository = "https://github.com/diellirexhaj/pickwright"
+readme = "README.md"
+keywords = ["photography", "photo-culling", "image-analysis", "raw", "egui"]
+default-run = "pickwright"
+categories = ["multimedia::images", "graphics"]
+exclude = [".github", "docs"]
+
+[features]
+default = ["window"]
+# Without it only the engine and pickwright-check are built.
+window = ["dep:eframe", "dep:rfd", "dep:trash"]
+
+[[bin]]
+name = "pickwright"
+path = "src/main.rs"
+required-features = ["window"]
+
+[[bin]]
+name = "pickwright-check"
+path = "src/bin/pickwright-check.rs"
+
+[dependencies]
+anyhow = "1"
+dirs = "6"
+eframe = { version = "0.38.1", optional = true, default-features = false, features = ["accesskit", "clipboard", "default_fonts", "wgpu", "x11", "wayland"] }
+fast_image_resize = { version = "6", features = ["rayon"] }
+image = { version = "0.25.10", default-features = false, features = ["jpeg", "png", "webp", "tiff", "bmp", "gif"] }
+kamadak-exif = "0.6"
+memchr = "2"
+memmap2 = "0.9"
+moxcms = "0.8"
+rayon = "1.12"
+rfd = { version = "0.18", optional = true }
+rusqlite = { version = "0.44", features = ["bundled"] }
+rustface = "0.2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+trash = { version = "5", optional = true }
+
+[target.'cfg(windows)'.dependencies.windows]
+version = "0.101"
+features = ["Win32_Foundation", "Win32_Graphics_Imaging", "Win32_System_Com", "Win32_System_Threading"]
+
+[dev-dependencies]
+tempfile = "3"
+
+# Measuring photos without optimisation is far too slow, also in tests.
+[profile.dev]
+opt-level = 2
+debug = "line-tables-only"
+
+[profile.dev.package."*"]
+opt-level = 3
+
+[profile.release]
+lto = "thin"
+codegen-units = 4
+strip = true
